@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Source mentah foto dokter (versi potongannya yang dipakai situs)
+assets/ChatGPT Image*
+assets/Untitled-1.png
