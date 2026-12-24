@@ -8,10 +8,10 @@
     --muted:#9AA3B0;
     --line:rgba(230,238,250,.16);
     --line-dark:rgba(20,24,32,.18);
-    --accent:#00B4FF;
-    --accent-2:#0054FF;
-    --accent-text:#00B4FF;
-    --accent-ink:#00131c;
+    --accent:#B4F213;
+    --accent-2:#CB98F5;
+    --accent-text:#B4F213;
+    --accent-ink:#0A0A0A;
     --header-h:72px;
     --display:"Syne","Archivo",sans-serif;
     --serif:"Instrument Serif",Georgia,serif;
@@ -987,4 +987,115 @@
     }
     .hero-visual .carousel{border-left:0; border-right:0; border-radius:0}
     .hero-visual .vp-cap{padding-left:14px; padding-right:14px}
+  }
+
+  /* ---------- Plastic full match: lime + lavender + glass + glow + stars ---------- */
+  :root{--wrap:min(1400px,100% - 48px)}
+  @media (max-width:560px){:root{--wrap:min(1400px,100% - 28px)}}
+  .btn-accent:hover{background:#C6F84A; color:#0A0A0A}
+  .light .btn-accent:hover{background:#C6F84A; color:#0A0A0A}
+  .float-wa:hover{background:#C6F84A; color:#0A0A0A}
+  .seminar.light{--accent:#B4F213; --accent-ink:#0A0A0A; --accent-text:#B4F213}
+  .kicker .ktext,.meta-lab,.count-lab,.scard-date,.speaker .who,.step .snum,.testi-kind,.other-card .oco,.scard-kicker{color:#CB98F5}
+  .marquee-btn:hover{border-color:#B4F213; color:#B4F213}
+  .carousel-btn:focus-visible{outline-color:#B4F213}
+  .bp-svg .draw{stroke:#B4F213}
+  .topic-row::after,.light .topic-row::after{-webkit-text-stroke-color:rgba(180,242,19,.22)}
+  .speaker-ghost,.light .speaker-ghost{-webkit-text-stroke-color:rgba(180,242,19,.30)}
+  .scard-day{-webkit-text-stroke-color:rgba(180,242,19,.55)}
+
+  /* segmented floating header */
+  .site-header{
+    display:flex; align-items:center; justify-content:center; gap:12px; max-width:1240px;
+    background:none; border:0; padding:0;
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+  .pn-seg{
+    background:rgba(30,30,30,.82); border:1px solid rgba(237,237,237,.14); border-radius:999px;
+    -webkit-backdrop-filter:blur(24px) saturate(1.6); backdrop-filter:blur(24px) saturate(1.6);
+    box-shadow:inset 0 0 0 1px rgba(237,237,237,.06);
+  }
+  @container site-header scroll-state(stuck: top){
+    .pn-seg{background:rgba(30,30,30,.97); box-shadow:0 16px 40px rgba(0,0,0,.35)}
+  }
+  .brand{padding:6px 18px 6px 20px; min-height:52px}
+  .nav-links{padding:6px}
+
+  /* glass cards */
+  .scard,.testi-card,.other-card{
+    background:rgba(21,21,21,.62);
+    -webkit-backdrop-filter:blur(40px) saturate(1.3); backdrop-filter:blur(40px) saturate(1.3);
+    border:1px solid rgba(237,237,237,.06);
+    box-shadow:inset 0 1px 0 rgba(237,237,237,.09), inset 0 0 0 1px rgba(237,237,237,.06);
+  }
+  .scard:hover,.testi-card:hover,.other-card:hover{
+    box-shadow:inset 0 1px 0 rgba(237,237,237,.16), inset 0 0 0 1px rgba(237,237,237,.12);
+  }
+  .scard-window{margin-top:22px; border-radius:18px; overflow:hidden; border:1px solid var(--line)}
+  .scard-window img{display:block; width:100%; height:auto; transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .scard:hover .scard-window img{transform:translateY(-6px)}
+
+  /* horizon glow behind seminar cards */
+  .cards{position:relative; isolation:isolate}
+  .cards::before{
+    content:""; position:absolute; top:-60px; left:50%; transform:translateX(-50%);
+    width:min(1400px,100vw); height:640px; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(55% 60% at 30% 30%,rgba(242,89,46,.20),transparent 70%),
+      radial-gradient(55% 60% at 65% 45%,rgba(203,152,245,.16),transparent 70%),
+      radial-gradient(60% 60% at 50% 70%,rgba(74,86,255,.12),transparent 70%);
+    animation:hz-pulse 9s ease-in-out infinite alternate;
+  }
+  @keyframes hz-pulse{from{opacity:.65}to{opacity:1}}
+
+  /* starfield in hero */
+  .hero{isolation:isolate}
+  .hero>*:not(.sky){position:relative; z-index:1}
+  .sky{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0}
+  .sky i{position:absolute; border-radius:50%; background:#fff; opacity:0; animation:star-twinkle 9s linear infinite}
+  @keyframes star-twinkle{0%,40%{opacity:0}55%{opacity:.8}70%{opacity:.35}85%{opacity:.9}100%{opacity:0}}
+
+  /* section rhythm + highlighted price column */
+  .seminar{padding-top:120px; padding-bottom:120px}
+  .summary,.faq{padding-top:120px; padding-bottom:120px}
+  .audience{padding:96px 0}
+  .testimonials{padding-bottom:120px}
+  .cards{padding-top:112px}
+  .table-scroll th:nth-child(4),.table-scroll td:nth-child(4){background:rgba(237,237,237,.05)}
+
+  /* paper CTA section */
+  .final{background:#F0F0EE; color:#0A0A0A; border-radius:32px; padding:88px 36px; margin-bottom:96px}
+  .final p{color:#3D434B}
+  .final .btn-accent{background:#B4F213; color:#0A0A0A}
+  .final .btn-accent:hover{background:#C6F84A; color:#0A0A0A}
+
+  /* Mastery topics as 2x2 panels */
+  .topic-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .topic-grid>h3,.topic-grid>.speaker{grid-column:1/-1}
+  .topic-grid .topic-row{border:1px solid var(--line); border-radius:20px; background:var(--ink-2); padding:24px 22px}
+  .topic-grid .topic-row:last-child{border-bottom:1px solid var(--line)}
+
+  /* minimal footer */
+  footer{padding:64px 0 44px}
+  .foot-copy{font-size:14px; color:var(--muted)}
+  .foot-copy a{color:var(--muted); text-decoration:underline; text-decoration-color:rgba(237,237,237,.35); text-underline-offset:3px}
+  .foot-copy a:hover{color:var(--paper); text-decoration-color:var(--paper)}
+  .foot-nav{display:flex; gap:36px; flex-wrap:wrap}
+  .foot-nav a{color:var(--muted); font-size:14px}
+  .foot-nav a:hover{color:var(--paper)}
+
+  @media (max-width:680px){
+    .site-header{gap:8px}
+    .brand{padding:4px 8px 4px 14px; min-height:44px}
+    .brand-logo{height:26px}
+    .nav-links{padding:4px}
+    .nav-links a:not(.btn){display:inline-flex; font-size:12px; padding:8px 10px}
+    .hero-visual{
+      width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
+      padding:14px 0; border-left:0; border-right:0; border-radius:0;
+    }
+    .hero-visual .carousel{border-left:0; border-right:0; border-radius:0}
+    .hero-visual .vp-cap{padding-left:14px; padding-right:14px}
+    .final{padding:64px 20px; margin-bottom:64px}
+    .topic-grid{grid-template-columns:1fr}
   }
