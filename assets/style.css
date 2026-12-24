@@ -1099,3 +1099,12 @@
     .final{padding:64px 20px; margin-bottom:64px}
     .topic-grid{grid-template-columns:1fr}
   }
+
+  /* ---------- fix: doctor cards on mobile + footer clearance ---------- */
+  footer{padding-bottom:110px}
+  @media (max-width:980px){
+    .scard--doctor{padding-left:34px}
+  }
+  @media (max-width:680px){
+    .scard--doctor{padding:22px}
+  }
