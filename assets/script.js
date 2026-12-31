@@ -129,4 +129,80 @@
     show(0);
     start();
   }
+  /* ---------- One Implant early-bird expiry: 1 Jan 2027 00:00 WIB ---------- */
+  (function () {
+    var hasTarget = document.querySelector(
+      "[data-eb-label],[data-eb-price-cell],[data-eb-meta-val],[data-eb-stamp],[data-eb-faq],[data-eb-other]"
+    );
+    if (!hasTarget) { return; }
+
+    var NORMAL_GROUP_MSG = "Halo, saya mau info harga Group Residen untuk seminar How Much Difference Can One Implant Make? (31 Januari 2027). Mohon info ketentuannya.";
+    var NORMAL_WA_URL = "https://wa.me/6281314853517?text=" + encodeURIComponent(
+      "Halo, saya mau mendaftar How Much Difference Can One Implant Make? (31 Januari 2027, Hotel JS Luwansa). Mohon info cara pendaftarannya."
+    );
+
+    var applyNormalText = function () {
+      var q = function (sel) { return document.querySelectorAll(sel); };
+      var setText = function (sel, text) {
+        q(sel).forEach(function (el) { el.textContent = text; });
+      };
+
+      // Homepage card
+      setText("[data-eb-label]", "Harga Seminar");
+      q("[data-eb-price]").forEach(function (el) { el.textContent = "Rp3.000.000"; });
+      // Homepage summary table
+      q("[data-eb-price-cell]").forEach(function (el) { el.textContent = "Rp3.000.000"; });
+      // One Implant detail
+      setText("[data-eb-meta-label]", "Harga Normal");
+      setText("[data-eb-meta-val]", "Rp3.000.000");
+      setText("[data-eb-stamp]", "Harga Normal");
+      q("[data-eb-row]").forEach(function (el) { el.remove(); });
+      q("[data-eb-normal-row]").forEach(function (el) {
+        var first = el.querySelector("span");
+        var hot = el.querySelector(".hot");
+        if (first) { first.textContent = "Harga normal"; }
+        if (hot) { hot.classList.remove("hot"); }
+      });
+      setText("[data-eb-faq-summary]", "Berapa harga seminar ini?");
+      setText("[data-eb-faq-body]", "Masa Early Bird sudah berakhir. Harga seminar yang berlaku adalah Rp3.000.000. Amankan kursi lewat WhatsApp di halaman ini.");
+      setText("[data-eb-faq-residen]", "Harga group residen berbeda dari harga normal di atas dan hanya diinformasikan oleh tim kami, termasuk syarat jumlah peserta dan cara pembayarannya. Gunakan tombol \"Tanya Harga Group Residen\" di panel harga.");
+      // Other-seminar cards on Mastery / ISID 9
+      setText("[data-eb-other]", "Prof. Meekyoung Son — Rp3.000.000, Hotel JS Luwansa.");
+      // WhatsApp links (card, table, table cell button, floating button)
+      q("[data-eb-wa]").forEach(function (el) {
+        el.setAttribute("href", NORMAL_WA_URL);
+        if (el.getAttribute("aria-label")) {
+          el.setAttribute("aria-label", "Daftar One Implant via WhatsApp ke 0813-1485-3517");
+        }
+      });
+      var mainBtn = document.querySelector('a[data-eb-wa].btn-accent');
+      if (mainBtn) {
+        mainBtn.innerHTML = 'Daftar via WhatsApp <span class="arr" aria-hidden="true">\u2197</span>';
+      }
+    };
+
+    var cutoffMs = null;
+    var apply = function () {
+      if (cutoffMs !== null && Date.now() >= cutoffMs) {
+        applyNormalText();
+        return true;
+      }
+      return false;
+    };
+
+    if (typeof Temporal !== "undefined") {
+      var end = Temporal.PlainDate.from("2027-01-01")
+        .toPlainDateTime("00:00:00")
+        .toZonedDateTime("Asia/Jakarta");
+      cutoffMs = end.epochMilliseconds;
+      if (!apply()) {
+        setTimeout(function () { applyNormalText(); }, Math.max(0, cutoffMs - Date.now()) + 250);
+      }
+    } else {
+      cutoffMs = new Date("2027-01-01T00:00:00+07:00").getTime();
+      if (!apply()) {
+        setTimeout(function () { applyNormalText(); }, Math.max(0, cutoffMs - Date.now()) + 250);
+      }
+    }
+  })();
 })();
